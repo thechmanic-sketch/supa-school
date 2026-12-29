@@ -35,7 +35,7 @@ ROLE_PROFILES.teacher.nav.push('aiassist');
 VC.orders={t:'Store Orders',a:'Open Store',i:'ti-external-link'};
 const _V=V,_topAction=topAction;
 V=function(v){pullWebsite();_V(v);if(v==='orders')rOrders(document.getElementById('CA'));};
-topAction=function(){if(CV==='orders')window.open('../store.html','_blank');else _topAction();};
+topAction=function(){if(CV==='orders')window.open('../primary/page.html?p=store','_blank');else _topAction();};
 
 function rOrders(area){
  const open=D.orders.filter(o=>o.status==='new').length,sum=D.orders.reduce((a,o)=>a+o.total,0);
@@ -118,9 +118,9 @@ aiAnswer=function(q){ // written replies when live AI is off
 };
 const _rAI=rAI;
 rAI=function(area){
- if(!aiHistory.length)aiHistory=[{role:'ai',text:`Hello ${ROLE_PROFILES[CU_ROLE].name}. I\u2019m the Flafecon School Assistant. Ask about the school, or ask me to draft something. You approve every notice before it goes out.`}];
+ if(!aiHistory.length)aiHistory=[{role:'ai',text:`Hello ${ROLE_PROFILES[CU_ROLE].name}. I\u2019m the School Assistant, powered by Flafecon. Ask about the school, or ask me to draft something. You approve every notice before it goes out.`}];
  _rAI(area);
- area.querySelector('[style*="font-weight:700;font-size:14px"]').textContent='Flafecon School Assistant';
+ area.querySelector('[style*="font-weight:700;font-size:14px"]').textContent='School Assistant, powered by Flafecon';
  area.querySelector('.phase-badge').textContent='Staff only';
  const q=CU_ROLE==='teacher'?['Which learners need support?','How is attendance?','Class averages','Write a report comment','Draft a Cultural Day notice']:['Which learners need support?','Who owes fees?','Which applications are waiting?','Any orders to pack?','Draft a Civvies Day notice','Draft a staff meeting agenda'];
  document.getElementById('aiSuggestRow').innerHTML=q.map(x=>`<div class="ai-suggest" onclick="aiAsk('${x}')">${x}</div>`).join('');

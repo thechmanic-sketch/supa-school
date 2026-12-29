@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"supa-school","runtimeExecutable":"python","runtimeArgs":["serve.py"],"port":4173}]}

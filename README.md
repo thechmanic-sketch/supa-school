@@ -4,16 +4,20 @@ A demonstration of School Digital Solutions 2027 (Stoneface Communications and T
 
 | Part | Where |
 |---|---|
-| Website | `index.html`, `about`, `academics`, `news`, `admissions`, `contact` |
-| Online store | `store.html` |
+| Design 1, The Exercise Book | `primary/` |
+| Design 2, The Formal School | `formal/` |
+| Design 3, The Classic School | `classic/` |
+| Page text and menus | `data/pages.js` (one file for all three designs; inner pages open as `page.html?p=<id>`) |
+| Page photos | `pages-img/`, described in `data/photos.js`; a design can replace one in its `design.js` |
+| Online store | `page.html?p=store` in each design |
 | Lwazi Connect | `portal/` (any login details work; the role you pick decides what you see) |
-| Flafecon School Assistant | chat bubble on the website, "Flafecon Assistant" in the CRM, server in `api/school.js` |
+| School Assistant, powered by Flafecon | chat bubble on the website, "School Assistant" in the CRM, server in `api/school.js` |
 | School facts | `data/school.js`, read by the website, store and assistant |
 
 ## Run it
 
 ```
-python -m http.server 4173
+python serve.py
 ```
 
 Then open http://localhost:4173. Everything works except live AI; the assistant uses written replies.
@@ -28,8 +32,8 @@ Then open http://localhost:4173. Everything works except live AI; the assistant 
 
 1. Website: send an admissions enquiry, report an absence, order a blazer and Civvies Day.
 2. Log in as Admin: see them under Admissions, Messages and Store Orders.
-3. Flafecon Assistant: "Draft a Civvies Day notice", then Review and publish.
-4. The notice is now on the website's News page and in the parent portal.
+3. School Assistant: "Draft a Civvies Day notice", then Review and publish.
+4. The notice is now on the website's Notices page and in the parent portal.
 
 Data is kept in one browser. To start again, clear the site's data in that browser.
 

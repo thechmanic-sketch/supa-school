@@ -1,0 +1,12 @@
+/* One photo for each inner page, shared by the three designs. A design can use its own with DESIGN.pics. */
+var PHOTOS = {
+  welcome: 'The principal in the school corridor', vision: 'Children planting a tree together', history: 'An old brass bell, trophies and a photo album', staff: 'The teachers and office staff', 'governing-body': 'The governing body in a meeting', facilities: 'The school buildings and field', tour: 'A family being shown around the school', vacancies: 'A new teacher carrying books into class',
+  'grade-r': 'Grade R children painting', junior: 'Junior Primary children reading with their teacher', senior: 'Grade 7 learners building a model bridge', subjects: 'Seedlings, pencils and a magnifying glass', support: 'A teacher helping one learner with counting blocks', 'media-centre': 'Children sharing a picture book in the library', homework: 'A mother helping with homework at the kitchen table', reports: 'A father and teacher going through a report',
+  athletics: 'Learners sprinting on the grass track', soccer: 'A soccer match on the school field', netball: 'A netball match on the school court', swimming: 'The school pool with lane ropes', cricket: 'A cricket match on the school field', fixtures: 'A coach talking to the team',
+  music: 'Children singing and playing drums', drama: 'The school play', art: 'Learners shaping clay pots', clubs: 'The robotics club testing a robot',
+  'school-day': 'Children walking to class in the morning', aftercare: 'Children playing a board game at aftercare', leadership: 'The learner council in a meeting', wellness: 'The school nurse with a learner', outreach: 'Learners packing food parcels',
+  apply: 'A mother filling in a form at reception', documents: 'A folder, blank forms and a pen', fees: 'The bursar explaining fees to a father', bursaries: 'A proud father and daughter', 'open-days': 'Families at the open day', transport: 'Children boarding the school minibus',
+  'term-dates': 'A teacher planning the year on a wall planner', notices: 'A teacher pinning a notice to the board', uniform: 'The school blazer', absence: 'A mother caring for a sick child at home', policies: 'School policy files on a desk', 'parents-association': 'Parents running a cake stall', payments: 'Paying with a phone and card',
+  alumni: 'Past learners at a reunion', giving: 'Parents and children painting a classroom', gallery: 'A learner looking at paintings on the wall',
+  store: 'The school uniform shop', contact: 'The receptionist answering the phone', enquire: 'A mother and son arriving at school'
+};

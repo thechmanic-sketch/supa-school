@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine effects | Supa School</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Reenie+Beanie&family=Roboto+Serif:opsz,wdth,wght@8..144,50..150,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="effects.css?v=3">
+</head>
+<body>
+<main>
+
+<section class="hero" data-fx="Hero slides" aria-label="Hero slides">
+  <div class="slide on"><img src="img/gate.jpg" srcset="img/gate-s.jpg 900w, img/gate.jpg 1920w" sizes="(max-aspect-ratio:16/9) 178vh, 100vw" alt="Four learners in green blazers walking through the school gate" style="object-position:50% 60%"></div>
+  <div class="slide"><img src="img/science.jpg" srcset="img/science-s.jpg 900w, img/science.jpg 1920w" sizes="(max-aspect-ratio:16/9) 178vh, 100vw" alt="A teacher and three learners studying seedlings in glass jars" style="object-position:48% 40%"></div>
+  <div class="slide"><img src="img/marimba.jpg" srcset="img/marimba-s.jpg 900w, img/marimba.jpg 1920w" sizes="(max-aspect-ratio:16/9) 178vh, 100vw" alt="A marimba band playing in the school hall" style="object-position:62% 50%"></div>
+  <div class="slide"><img src="img/relay.jpg" srcset="img/relay-s.jpg 900w, img/relay.jpg 1920w" sizes="(max-aspect-ratio:16/9) 178vh, 100vw" alt="Two learners passing a relay baton on sports day" style="object-position:48% 50%"></div>
+  <h1 class="hero-word">Walk in</h1>
+  <div class="hero-nav">
+    <button type="button" aria-pressed="true">Walk in</button><button type="button" aria-pressed="false">Look closer</button><button type="button" aria-pressed="false">Make noise</button><button type="button" aria-pressed="false">Run hard</button>
+    <button type="button" class="pause">Pause</button>
+  </div>
+</section>
+
+<section class="say" data-fx="Text reveal">
+  <h2 class="rise">A good school is loud, busy and a little bit muddy.</h2>
+  <p class="ink">There are beans growing on the windowsill. Somebody has lost a hat. The marimbas start at eleven, and by one o’clock half of Grade 6 is out on the field arguing about who runs last.</p>
+</section>
+
+<section class="colour" data-fx="Black and white to colour">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Marimba players turning from black and white to colour, one by one">
+    <defs><clipPath id="spots"></clipPath></defs>
+    <image href="img/marimba-grey.jpg" width="1600" height="900"/>
+    <g clip-path="url(#spots)"><image href="img/marimba.jpg" width="1600" height="900"/></g>
+  </svg>
+  <h2>One player starts.<br>Then everybody’s in.</h2>
+</section>
+
+<section class="badge" data-fx="Photo reveal">
+  <h2 class="b-left">Look</h2><h2 class="b-right">closer</h2>
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A classroom photo opening out of the shape of a school badge">
+    <defs><clipPath id="shield"><path id="shieldPath" d="M-150-185H150V10C150 105 80 165 0 205C-80 165-150 105-150 10Z"/></clipPath></defs>
+    <g clip-path="url(#shield)"><image id="shieldImg" href="img/science.jpg" width="1600" height="900"/></g>
+  </svg>
+  <p>Grade 5 planted these on Monday. By Friday they needed bigger jars.</p>
+</section>
+
+<section class="pen" data-fx="Pen drawing">
+  <div class="sheet">
+    <img src="img/gate.jpg" alt="Four learners walking through the school gate" loading="lazy">
+    <canvas aria-hidden="true"></canvas>
+    <svg viewBox="0 0 1200 675" aria-hidden="true">
+      <path class="stroke" d="M508 247C500 205 530 188 556 192C590 198 594 240 580 268C566 294 524 296 510 262C504 246 512 214 546 198"/>
+      <path class="stroke" d="M604 128C590 146 580 160 570 182M570 182L568 165M570 182L586 174"/>
+      <path class="stroke" d="M330 652C450 640 620 660 752 646C660 652 570 654 490 663"/>
+      <text class="note" x="608" y="122">always first in</text>
+      <text class="note" x="1185" y="655" text-anchor="end">Grade 7, first day back</text>
+    </svg>
+  </div>
+</section>
+
+<section class="zoom" data-fx="Zoom through">
+  <img src="img/relay.jpg" alt="Two learners passing a relay baton" loading="lazy">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><mask id="word" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><rect width="1600" height="900" fill="#fff"/><g id="wordG"><text id="wordT" x="800" y="560" text-anchor="middle">SPIRIT</text></g></mask></defs>
+    <rect id="wall" width="1600" height="900" mask="url(#word)"/>
+  </svg>
+  <h2>Sports day is on Friday.</h2>
+</section>
+
+<section class="day" data-fx="Pinned story">
+  <div class="day-photos">
+    <img src="img/gate.jpg" alt="Learners arriving at the gate" loading="lazy" style="object-position:50% 60%">
+    <img src="img/science.jpg" alt="A science lesson" loading="lazy">
+    <img src="img/marimba.jpg" alt="Marimba practice in the hall" loading="lazy" style="object-position:62% 50%">
+    <img src="img/relay.jpg" alt="Relay practice on the field" loading="lazy" style="object-position:45% 50%">
+  </div>
+  <div class="day-text">
+    <div class="clock" aria-hidden="true"><span class="hh">07</span><span class="mm">30</span></div>
+    <ol>
+      <li><strong>The gate opens</strong> Mr Dube knows every name, and most of the dogs.</li>
+      <li><strong>Science</strong> The beans are measured, drawn and argued about.</li>
+      <li><strong>Marimba</strong> The hall doors stay open so everyone can hear.</li>
+      <li><strong>Relay practice</strong> Shoes on, hats on, nobody drops the baton.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="kit" data-fx="Sideways scroll">
+  <div class="track">
+    <div class="kit-title"><h2>What’s in the bag?</h2></div>
+    <figure><img src="img/blazer.jpg" alt="Green school blazer with gold trim"><figcaption><b>Blazer</b> R620</figcaption></figure>
+    <figure><img src="img/tracksuit.jpg" alt="Green tracksuit with gold stripes"><figcaption><b>Tracksuit</b> R480</figcaption></figure>
+    <figure><img src="img/hat.jpg" alt="Green sun hat with a gold band"><figcaption><b>Sun hat</b> R95</figcaption></figure>
+    <figure><img src="img/stationery.jpg" alt="Exercise books, pencils, ruler, glue and scissors"><figcaption><b>Stationery</b> R260</figcaption></figure>
+  </div>
+</section>
+
+<section class="book-sec" data-fx="Page turn">
+  <div class="book">
+    <div class="page base"><div class="lined"><h3>See you tomorrow</h3><p class="hand">Bring a hat. And a jar, if you have one.</p></div></div>
+    <div class="leaf"><div class="face front lined"><h3>My beans</h3><p class="hand">Monday 0 cm<br>Wednesday 2 cm<br>Friday 9 cm!!</p><svg viewBox="0 0 200 90" class="graph"><path d="M8 4V82H194M14 78L60 70L108 56L186 10"/></svg></div><div class="face back"><img src="img/relay-s.jpg" alt="Relay practice" loading="lazy"></div></div>
+    <div class="leaf"><div class="face front lined"><h3>My timetable</h3><p class="hand">07:30 bell<br>08:15 science<br>10:00 break<br>11:00 marimba<br>13:00 relay</p></div><div class="face back"><img src="img/seedlings-s.jpg" alt="Bean seedlings in jars" loading="lazy"></div></div>
+    <div class="leaf cover"><div class="face front"><div class="label"><small>Name</small><span class="hand">Thandi</span><small>Grade</small><span class="hand">5</span></div></div><div class="face back lined"><p class="hand">Keep out!<br>(Teachers can look)</p></div></div>
+  </div>
+</section>
+
+<section class="picks" id="picks">
+  <h2>Your picks</h2>
+  <ol></ol>
+  <button type="button" class="copy">Copy my picks</button>
+</section>
+</main>
+
+<div class="vote" role="group" aria-label="Rate this effect">
+  <span class="vote-name" aria-live="polite">1. Hero slides</span>
+  <button type="button" data-v="Keep">Keep</button><button type="button" data-v="Stronger">Stronger</button><button type="button" data-v="Drop">Drop</button>
+</div>
+
+<script src="../lib/gsap.min.js"></script><script src="../lib/ScrollTrigger.min.js"></script><script src="../lib/SplitText.min.js"></script><script src="../lib/DrawSVGPlugin.min.js"></script><script src="../lib/lenis.min.js"></script>
+<script src="effects.js?v=3"></script>
+</body>
+</html>

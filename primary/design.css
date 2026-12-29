@@ -1,0 +1,114 @@
+/* Design 1: The Exercise Book. Bottle green, gold and chalk-wall blue; wide black serif; pen everywhere. */
+:root{--green:#0d3f2e;--gold:#f5b51b;--sky:#bdd8e2;--red:#cf2a27;--ink:#101a16;--paper:#fff;--tint:#e4eff3;--line:#c5d2ce;
+--display:"Roboto Serif",Georgia,serif;--body:"Hanken Grotesk",system-ui,sans-serif;--key:var(--gold);--on-key:var(--ink);--key2:var(--ink);--on-key2:#fff;--menu:var(--gold);--on-menu:var(--ink);--foot:var(--green);--on-foot:#fff;--accent:var(--red);--focus:#1d6fd1}
+h1,h2,h3,.brand,.foot-name,.big{font-stretch:135%}
+main>section{overflow:hidden}
+section>svg{position:absolute;inset:0;width:100%;height:100%}
+.hand,svg .note{font-family:"Reenie Beanie",cursive}
+#top{position:absolute;left:0;right:0;top:var(--bar);z-index:60;display:flex;align-items:center;gap:1.6rem;padding:1.2rem var(--pad);color:#fff}
+#top .brand{margin-right:auto}.brand .s{stroke:currentColor}.brand .l{fill:var(--gold)}
+.menu-btn{font-weight:700;padding:1rem 0 1rem .4rem}.menu-open #top{position:fixed;color:var(--ink);background:var(--gold)}.menu-open .apply{background:var(--ink);color:#fff}.menu-open .brand .l{fill:var(--green)}
+
+.inner #top{position:relative;top:0;background:var(--green)}.plate{background:var(--gold);color:var(--ink)}
+.do{padding:15vh var(--pad);background:#fff;display:grid;grid-template-columns:5fr 7fr;gap:3rem}
+.do h2{font-size:clamp(2.4rem,5.6vw,5.4rem)}
+.do ul{list-style:none;padding:0}.do a{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:baseline;padding:1.15rem 0;border-bottom:1px solid var(--line);text-decoration:none}
+.do b{font-size:clamp(1.3rem,2vw,1.75rem);line-height:1.2;background:linear-gradient(var(--red),var(--red)) 0 96%/0 3px no-repeat;transition:background-size .35s}.do a:hover b,.do a:focus-visible b{background-size:100% 3px}
+.head-say{background:var(--sky);display:grid;grid-template-columns:7fr 5fr;gap:0;align-items:stretch}
+.head-say .words{padding:17vh 3vw 14vh var(--pad)}.head-say h2{font-size:clamp(2.6rem,6.6vw,6.8rem);margin-bottom:7vh}
+.head-say .ink{font:600 clamp(1.35rem,2.3vw,2.2rem)/1.32 var(--body);max-width:30ch}.head-say .hand{font-size:2.9rem;color:#1d3fa3;margin-top:2.4rem;line-height:1}
+.head-say img{width:100%;height:100%;min-height:70vh;object-fit:cover;object-position:74% 40%}
+.row-sec{background:#fff;padding:14vh 0 0}.row-sec h2{font-size:clamp(2.6rem,8vw,8.6rem);padding:0 var(--pad);max-width:12ch}
+.row-kids{position:relative;width:max(118vw,62rem);aspect-ratio:2.736;margin-top:2vw}.row-kids i{position:absolute;top:0;bottom:0;background-repeat:no-repeat;will-change:transform}
+.phases{background:var(--gold);display:grid;grid-template-columns:repeat(3,1fr);padding:0 var(--pad)}
+.phases a{padding:3.2rem 2rem 3.4rem 0;text-decoration:none}.phases a+a{padding-left:2rem;border-left:2px solid var(--ink)}.phases b{display:block;font:900 clamp(1.7rem,3vw,2.9rem)/1.02 var(--display);font-stretch:135%;letter-spacing:-.03em;margin-bottom:.7rem}.phases a:hover b{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:.14em}
+.b-card,.z-card{position:absolute;left:4vw;bottom:6vh;background:var(--green);color:#fff;padding:1.4rem 1.6rem;max-width:25rem}.b-card a,.z-card a{color:var(--gold);font-weight:700}
+.z-card{padding:2rem 2.2rem;max-width:36rem}.z-card h2{position:static!important;font-size:clamp(2rem,4vw,3.8rem)!important;max-width:none!important;text-shadow:none!important;margin-bottom:1rem}
+.z-card ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.2rem 1.3rem;margin-bottom:.2rem}
+.wall{fill:var(--green)}.zoom text{font:900 330px "Roboto Serif",serif;font-stretch:110%;letter-spacing:-.02em;fill:#000}
+.colour a{position:absolute;right:4vw;bottom:5.4vh;color:#fff;font-weight:700}
+.kit figcaption a{font-weight:700}
+.pen-apply{position:absolute!important;inset:auto auto 5vh 50%!important;translate:-50% 0;width:auto!important;height:auto!important;white-space:nowrap}
+.lined ul{list-style:none;padding:0}.lined li{line-height:calc(var(--w)*.15);white-space:nowrap}
+.hero{height:calc(var(--h) - var(--bar));min-height:520px;background:var(--green);color:#fff}
+.slide{position:absolute;inset:0;visibility:hidden;overflow:hidden}.slide.on{visibility:visible}
+.slide img{width:100%;height:100%;object-fit:cover;filter:brightness(.74)}
+.hero-word{position:absolute;left:4vw;right:4vw;bottom:calc(0px + 12vh);font-size:clamp(3.6rem,14.5vw,15rem);z-index:5}
+.hero-nav{position:absolute;left:4vw;bottom:calc(0px + 4vh);display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;z-index:6}
+.hero-nav button{padding:.7rem 0;border-bottom:3px solid transparent}
+.hero-nav button[aria-pressed=true]{border-color:var(--gold)}
+.hero-nav .pause{opacity:.8;font-weight:400}
+
+.say{padding:22vh 4vw 26vh;display:grid;gap:12vh}
+.say h2{font-size:clamp(2.6rem,8.4vw,8.6rem);max-width:12ch;max-width:min(100%,13ch)}
+.ln-mask{padding:.14em .05em .16em 0;margin:-.14em 0 -.16em}
+.say p{font:600 clamp(1.6rem,3.7vw,3.5rem)/1.22 var(--body);letter-spacing:-.02em;max-width:27ch;justify-self:end}
+
+.colour{height:var(--h);color:#fff;background:#222}
+.colour h2{position:absolute;left:4vw;bottom:calc(0px + 5vh);font-size:clamp(2.1rem,5.6vw,5.6rem);color:#fff}
+
+.badge{height:var(--h);background:var(--gold)}
+.badge h2{position:absolute;top:50%;margin-top:-.5em;font-size:clamp(3rem,9.6vw,11rem);color:var(--green)}
+.b-left{left:4vw}.b-right{right:4vw}
+
+.pen{height:var(--h);background:#fff;display:grid;grid-template-columns:100%;place-items:center}
+.sheet{position:relative;width:min(96vw,calc((var(--h) - 40px)*1.7778));aspect-ratio:16/9}
+.sheet>*{position:absolute;inset:0;width:100%;height:100%}
+.sheet svg{overflow:visible}
+.stroke{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.note{font:48px "Reenie Beanie",cursive;fill:var(--red);paint-order:stroke;stroke:#fff;stroke-width:7px;stroke-linejoin:round}
+
+.zoom{height:var(--h);background:var(--green)}
+.zoom img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:48% 50%}
+.zoom h2{position:absolute;left:4vw;top:7vh;color:#fff;font-size:clamp(1.9rem,4.6vw,5.4rem);max-width:14ch;text-shadow:0 2px 30px #0006}
+
+.day{height:var(--h);background:var(--sky);display:grid;grid-template-columns:5fr 7fr}
+.day-photos{position:relative;grid-column:2;grid-row:1}
+.day-photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.day-text{grid-column:1;grid-row:1;padding:8vh 3vw 0 4vw;z-index:2}
+.clock{font:900 clamp(6rem,17vw,19rem)/.8 var(--display);font-stretch:100%;letter-spacing:-.05em;color:var(--green)}
+.clock span{display:block}
+.day ol{list-style:none;padding:0;position:relative;margin-top:5vh}
+.day li{position:absolute;inset:0 0 auto;max-width:24rem}
+.day strong{display:block;font-size:1.7rem;line-height:1.2;margin-bottom:.4rem}
+
+.kit{height:var(--h);background:var(--sky)}
+.track{display:flex;height:100%;width:max-content}
+.kit-title{width:min(92vw,58rem);display:grid;align-items:center;padding:0 4vw;background:var(--sky)}
+.kit-title h2{font-size:clamp(3rem,9vw,9.5rem);color:var(--green)}
+.kit figure{position:relative;height:100%;aspect-ratio:1.45}
+.kit img{width:100%;height:100%;object-fit:cover}
+.kit figcaption{position:absolute;left:2.2rem;top:2.2rem;font-size:1.3rem;color:var(--green)}
+.kit b{display:block;font:900 clamp(2rem,4.4vw,4.4rem)/1 var(--display);font-stretch:135%;letter-spacing:-.03em}
+
+.book-sec{height:var(--h);background:var(--red);display:grid;place-items:center;perspective:2400px}
+.book{--w:min(43vw,calc((var(--h) - 90px)*.72));position:relative;width:var(--w);aspect-ratio:.74;transform-style:preserve-3d;container-type:normal}
+.page,.leaf,.face{position:absolute;inset:0}
+.leaf{transform-style:preserve-3d;transform-origin:0 50%}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#fff}
+.back{transform:rotateY(180deg)}
+.face img{width:100%;height:100%;object-fit:cover}
+.lined{background:#fff linear-gradient(#b9d3e6,#b9d3e6) 0 0/100% 1px;background-image:repeating-linear-gradient(#fff 0 calc(var(--w)*.075 - 1px),#b3cfe4 calc(var(--w)*.075 - 1px) calc(var(--w)*.075));background-size:auto;padding:calc(var(--w)*.075) calc(var(--w)*.09);height:100%}
+.lined h3{font-size:calc(var(--w)*.092);line-height:calc(var(--w)*.15);color:var(--green);letter-spacing:-.03em}
+.hand{font-family:"Reenie Beanie",cursive;font-size:calc(var(--w)*.115);line-height:calc(var(--w)*.15);color:#1d3fa3}
+.graph{width:80%;margin-top:calc(var(--w)*.06)}.graph path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cover .front{background:#3f8f5a}
+.label{position:absolute;left:16%;right:16%;top:20%;background:#fff;padding:6% 8%;display:grid;grid-template-columns:auto 1fr;gap:0 .7em;align-items:center;font-size:calc(var(--w)*.045)}
+.label small{font-size:1em}.label span{border-bottom:2px solid #9ab}
+
+@media(max-width:760px){
+  .say p{justify-self:start}
+  .badge h2{font-size:21vw;margin:0;top:auto}.b-left{top:11vh!important}.b-right{bottom:calc(0px + 11vh);top:auto}
+  .day{grid-template-columns:1fr;grid-template-rows:46% 1fr}.day-photos{grid-column:1;grid-row:1}.day-text{grid-row:2;padding-top:3vh}
+  .clock{font-size:23vw}.clock span{display:inline}.clock .mm{margin-left:.12em}.day ol{margin-top:2.5vh}.day strong{font-size:1.35rem}
+  .kit figure{aspect-ratio:.72}
+  .hero-word{bottom:calc(0px + 15vh);font-size:19vw}.hero-nav{gap:0 1rem;right:4vw}.hero-nav button{font-size:.92rem;padding:.6rem 0}
+  .sheet{width:205vw}.note{font-size:40px}.note:last-of-type{display:none}
+  #top{gap:.9rem}#top .quick{display:none}#top .apply{padding:.8rem 1.1rem}.brand{font-size:1.15rem}.brand svg{width:38px;height:38px}
+  .do,.head-say{grid-template-columns:1fr}.head-say .words{padding:12vh var(--pad) 8vh}.phases{grid-template-columns:1fr}.phases a+a{padding-left:0;border-left:0;border-top:2px solid var(--ink)}.phases a{padding:1.8rem 0}
+  .colour h2{bottom:12vh}.colour a{right:auto;left:4vw}.z-card,.b-card{right:4vw}.row-kids{margin-top:2rem}
+}
+@media(max-width:1100px){#top .quick{display:none}}
+.quick{display:flex;gap:1.6rem}
+@media(max-width:1100px){#top .quick{display:none}}
+.calm .day{height:auto;display:block;padding:8vh 4vw}.calm .clock{display:none}.calm .day li{position:static;margin-bottom:2rem}.calm .day-photos{height:50vh}.calm .kit{overflow-x:auto}

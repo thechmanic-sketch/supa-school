@@ -1,0 +1,43 @@
+/* Design 3: The Classic School. Navy, sky and red; slab lettering; a menu down the side; quiet motion. */
+:root{--navy:#14284b;--sky:#8cc3ea;--red:#d42e24;--ink:#14203a;--paper:#fff;--tint:#e6f1fa;--line:#c9d6e4;
+--display:"Rokkitt",Rockwell,serif;--dw:800;--dt:-.025em;--body:"Cabin",system-ui,sans-serif;--key:var(--red);--on-key:#fff;--key2:var(--navy);--on-key2:#fff;--menu:var(--navy);--on-menu:#fff;--foot:var(--navy);--on-foot:#fff;--accent:var(--red);--focus:#e08a00;--r:6px;--pad:clamp(1.3rem,4vw,4.5rem);--sidew:17.5rem}
+h1,h2,h3{line-height:.94}
+.designs{position:relative}
+#top{position:fixed;left:0;top:0;bottom:0;width:var(--sidew);padding:calc(var(--bar) + 1.6rem) 1.6rem 1.4rem;background:var(--navy);color:#fff;z-index:56;display:flex;flex-direction:column;gap:1.3rem}
+#top .brand{font-size:1.7rem;line-height:.95}#top .brand svg{width:66px;height:66px}
+.side{flex:1;overflow:auto;margin:0 -.6rem;padding:0 .6rem;scrollbar-width:thin;scrollbar-color:#4a5f85 transparent}
+.side details{border-bottom:1px solid #33496f}.side summary{list-style:none;cursor:pointer;padding:.72rem 0;font-weight:700;display:flex;justify-content:space-between}.side summary::-webkit-details-marker{display:none}.side summary::after{content:"+";font-weight:400}.side details[open] summary::after{content:"–"}
+.side ul{list-style:none;padding:0 0 .8rem}.side li a{display:block;padding:.34rem 0 .34rem .9rem;text-decoration:none;color:#d5e4f3}.side li a:hover{color:#fff;text-decoration:underline}.side li a[aria-current]{color:#fff;font-weight:700;box-shadow:inset 4px 0 var(--red)}
+.quick{display:grid;gap:.35rem;font-size:1rem}#top .apply{text-align:center}#top .apply:hover{background:#fff;color:var(--navy)}
+main,#foot{margin-left:var(--sidew)}
+.tabs{display:none}
+
+.hello{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);min-height:calc(var(--h) - var(--bar))}
+.hello .words{padding:clamp(2.5rem,7vh,5rem) var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:2.5rem}
+.hello h1{font-size:clamp(3.6rem,8.2vw,8.8rem)}.hello .intro{font-size:1.35rem;max-width:27rem;margin-top:1.4rem}
+.board{background:var(--sky);padding:1.7rem 1.8rem;border-radius:var(--r)}.board h2{font-size:1.6rem;margin-bottom:.9rem}.board dl{display:grid;gap:.75rem}.board dl div{display:grid;grid-template-columns:6.2rem 1fr;gap:1rem}.board dt{font-weight:700}.board dd{margin:0}
+.fade{position:relative;overflow:hidden;min-height:46vh}.fade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fade 24s infinite;opacity:0}.fade img:nth-child(1){object-position:50% 50%}.fade img:nth-child(2){animation-delay:8s}.fade img:nth-child(3){animation-delay:16s}
+@keyframes fade{0%{opacity:0}5%,33%{opacity:1}40%,100%{opacity:0}}
+.fade img:first-child{animation-name:fade1}@keyframes fade1{0%,33%{opacity:1}40%,93%{opacity:0}100%{opacity:1}}
+
+.jobs{padding:12vh var(--pad);background:#fff}.jobs h2,.phase h2,.news h2,.join h2,.sat h2{font-size:clamp(2.7rem,5.6vw,5.8rem)}
+.jobs ul{list-style:none;padding:0;margin-top:2.6rem;display:grid;grid-template-columns:repeat(3,1fr);border-top:3px solid var(--navy)}
+.jobs a{display:block;padding:1.5rem 1.4rem 1.7rem 0;text-decoration:none;border-bottom:1px solid var(--line);height:100%}.jobs b{display:block;font:800 1.75rem/1 var(--display);margin-bottom:.4rem}.jobs a:hover b{color:var(--red)}
+
+.phase{background:var(--tint);padding:12vh var(--pad)}.phase .grid{display:grid;grid-template-columns:7fr 5fr;gap:1.4rem;margin-top:2.6rem}.phase figure{position:relative;margin:0}.phase figure:first-child{grid-row:span 2}.phase img{width:100%;height:100%;object-fit:cover;border-radius:var(--r);min-height:15rem}.phase figcaption{position:absolute;left:0;bottom:0;background:#fff;padding:1rem 1.4rem .8rem 0;border-top-right-radius:var(--r);background:var(--tint)}.phase figcaption a{font:800 1.8rem/1 var(--display);text-decoration:none}.phase figcaption a:hover{color:var(--red)}.phase figcaption span{display:block}
+
+.news{padding:12vh var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:5vw}.news h2{margin-bottom:1rem;font-size:clamp(2.3rem,4vw,4rem)}
+.sat{background:var(--navy);color:#fff;display:grid;grid-template-columns:1fr 1fr;--line:#3a5078}.sat .t{padding:10vh var(--pad)}.sat h2{margin-bottom:2rem}.sat img{width:100%;height:100%;min-height:46vh;object-fit:cover}.sat p{margin-top:1.8rem}
+.join{display:grid;grid-template-columns:5fr 6fr;align-items:stretch}.join img{width:100%;height:100%;min-height:50vh;object-fit:cover;object-position:50% 30%}.join .t{padding:12vh var(--pad)}.join ol{padding:0;margin:2rem 0;list-style:none;counter-reset:s}.join li{counter-increment:s;display:grid;grid-template-columns:3.4rem 1fr;padding:.9rem 0;border-bottom:1px solid var(--line);font-size:1.25rem;align-items:baseline}.join li::before{content:counter(s);font:800 2.3rem/1 var(--display);color:var(--red)}
+
+.page-head{min-height:min(66vh,40rem);margin:1.4rem 1.4rem 0;border-radius:var(--r)}.plate{background:var(--sky);color:var(--ink);padding-left:calc(var(--pad) - 1.4rem);border-top-right-radius:var(--r)}.page-body{grid-template-columns:minmax(0,1fr)}.sib{display:none}
+#foot nav{grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))}.foot-name{font-size:clamp(3rem,7.4vw,7.6rem);max-width:9ch}
+@media(max-width:1180px){.news{grid-template-columns:1fr}.shop{grid-template-columns:minmax(0,1fr)}#cart{position:static}.jobs ul{grid-template-columns:1fr 1fr}}
+@media(max-width:960px){
+  :root{--sidew:0px}#top{position:relative;width:auto;padding:1rem var(--pad);flex-direction:row;align-items:center}#top .side,#top .quick,#top .apply{display:none}#top .brand svg{width:48px;height:48px}#top .brand{font-size:1.45rem}
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:58;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);height:60px}.tabs a,.tabs button{display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:1rem}
+  body{padding-bottom:60px}.chat{bottom:74px}.bigmenu{padding-top:5rem;z-index:57}
+  .hello,.sat,.join,.phase .grid{grid-template-columns:minmax(0,1fr)}.phase figure:first-child{grid-row:auto}.fade{order:-1}.phase img{height:62vw}
+}
+@media(max-width:560px){.jobs ul{grid-template-columns:1fr}.board dl div{grid-template-columns:5rem 1fr}}
+@media(prefers-reduced-motion:reduce){.fade img{animation:none}.fade img:first-child{opacity:1}}
