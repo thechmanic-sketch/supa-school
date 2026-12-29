@@ -1,345 +1,61 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-ZA">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>LwaziConnect — Complete School Operating System</title>
-
-<!-- PERFORMANCE: preconnect starts DNS/TLS lookups early, before the browser parses further -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-
-<!-- PERFORMANCE: fonts + icon font loaded NON-blocking. The page paints immediately with
-     system font fallbacks, then swaps in Outfit/Inter/Tabler icons the moment they arrive.
-     Old version used blocking stylesheet links which froze first paint until both
-     CDNs responded — on slow/throttled connections this caused 20+ second blank screens. -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" media="print" onload="this.media='all'">
-<noscript>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
-</noscript>
-
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/responsive.css">
-<link rel="stylesheet" href="css/login.css">
+<title>Lwazi Connect, Supa School</title>
+<meta name="description" content="Demo of Lwazi Connect, the school office and parent portal in one.">
+<meta name="theme-color" content="#1c4332">
+<link rel="icon" href="images/logo-icon.png">
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="demo/demo.css">
 </head>
 <body>
-
+<!-- Demo sign-in: one click, no password. A real school gets the proper sign-in page from the LwaziConnect project. -->
 <div class="login-screen" id="loginScreen">
- <div class="ls-panels">
-
-  <!-- LEFT: Artboard-Studio-style login form -->
-  <div class="ab-left">
-   <div class="ab-topbar">
-    <img class="ab-logo-vertical-desktop" src="images/logo-vertical-white.png" alt="LwaziConnect — Empowering minds, Building futures">
-   </div>
-   <div class="ab-mobile-card">
-   <img class="ab-logo-lockup-mobile" src="images/logo-vertical-white.png" alt="LwaziConnect — Empowering minds, Building futures">
-
-   <div class="ab-form-wrap" id="lsFormView">
-    <div class="ab-headrow">
-     <h1 class="ab-title">Log in.</h1>
-     <div class="ab-reg">Don't have an account? <a href="#" onclick="event.preventDefault();openSignup()"><strong>Register.</strong></a></div>
-    </div>
-
-    <p class="role-intro">Choose who you are to go straight in. No password needed. This is a demo with sample data.</p>
-    <form id="loginForm" class="role-list" onsubmit="event.preventDefault()">
-     <button type="button" data-role="parent" onclick="completeLogin('parent')"><b>Parent</b><span>Marks, attendance, fees and messages</span></button>
-     <button type="button" data-role="teacher" onclick="completeLogin('teacher')"><b>Teacher</b><span>Classes, registers, marks and homework</span></button>
-     <button type="button" data-role="principal" onclick="completeLogin('principal')"><b>Principal</b><span>The whole school at a glance</span></button>
-     <button type="button" data-role="admin" onclick="completeLogin('admin')"><b>Office admin</b><span>Admissions, fees and store orders</span></button>
-     <button type="button" data-role="student" onclick="completeLogin('student')"><b>Learner</b><span>Timetable, homework and results</span></button>
-    </form>
-
-    <div class="ab-terms"><a href="../index.html">Back to the school website</a></div>
-    <div class="ab-terms">By logging in, you agree to our <a href="#" onclick="event.preventDefault()">Terms Of Use</a> and <a href="#" onclick="event.preventDefault()">Privacy Policy</a></div>
-   </div>
-
-   <div class="ab-form-wrap hidden" id="lsSignupView">
-    <div class="ab-headrow">
-     <h1 class="ab-title">Register.</h1>
-     <div class="ab-reg">Already have an account? <a href="#" onclick="event.preventDefault();backToRoles()"><strong>Login.</strong></a></div>
-    </div>
-
-    <form id="signupForm" onsubmit="event.preventDefault();doSignup();">
-     <div class="ab-field">
-      <label for="suRole">Register As</label>
-      <select class="ab-select" id="suRole">
-       <option value="principal" selected>Principal</option>
-       <option value="admin">Admin</option>
-       <option value="teacher">Teacher</option>
-       <option value="parent">Parent</option>
-       <option value="student">Student</option>
-      </select>
-     </div>
-     <div class="ab-field">
-      <label for="suSchool">Your School</label>
-      <input id="suSchool" type="text" placeholder="e.g. Supa School" required>
-     </div>
-     <div class="ab-field">
-      <label for="suName">Your Full Name</label>
-      <input id="suName" type="text" placeholder="e.g. N. Khumalo" required>
-     </div>
-     <div class="ab-field">
-      <label for="suEmail">Email Address</label>
-      <input id="suEmail" type="email" placeholder="Valid email address" autocomplete="username" required>
-     </div>
-     <div class="ab-field">
-      <label for="suPhone">Phone</label>
-      <input id="suPhone" type="tel" placeholder="071 000 0001" required>
-     </div>
-     <div class="ab-field">
-      <label for="suPassword">Password</label>
-      <div class="ab-pw-wrap">
-       <input id="suPassword" type="password" placeholder="Min 8 chars" autocomplete="new-password" required>
-       <span class="ab-show" onclick="toggleSuPwVisibility('suPassword','suPwToggle')" id="suPwToggle">SHOW</span>
-      </div>
-     </div>
-     <div class="ab-field">
-      <label for="suConfirm">Confirm Password</label>
-      <div class="ab-pw-wrap">
-       <input id="suConfirm" type="password" placeholder="Re-enter password" autocomplete="new-password" required>
-       <span class="ab-show" onclick="toggleSuPwVisibility('suConfirm','suConfirmToggle')" id="suConfirmToggle">SHOW</span>
-      </div>
-     </div>
-     <label class="ab-agree"><input type="checkbox" id="suTerms" required> I agree to the Terms &amp; Privacy Policy</label>
-     <button class="ab-login-btn" id="signupCTA" type="submit">CREATE ACCOUNT</button>
-    </form>
-
-    <div class="ab-terms">By registering, you agree to our <a href="#" onclick="event.preventDefault()">Terms Of Use</a> and <a href="#" onclick="event.preventDefault()">Privacy Policy</a></div>
-   </div>
-
-   <div class="ab-form-wrap hidden" id="lsStaffView">
-    <div class="ab-headrow">
-     <h1 class="ab-title">Staff Login.</h1>
-    </div>
-    <div class="ab-reg" style="margin-bottom:18px">Techmanic internal access only.</div>
-
-    <form id="staffForm" onsubmit="event.preventDefault();doStaffLogin();">
-     <div class="ab-field">
-      <label for="staffEmail">Email Address</label>
-      <input id="staffEmail" type="email" placeholder="Valid email address" autocomplete="username" required>
-     </div>
-     <div class="ab-field">
-      <label for="staffPassword">Password</label>
-      <div class="ab-pw-wrap">
-       <input id="staffPassword" type="password" placeholder="Your password" autocomplete="current-password" required>
-       <span class="ab-show" onclick="toggleSuPwVisibility('staffPassword','staffPwToggle')" id="staffPwToggle">SHOW</span>
-      </div>
-     </div>
-     <button class="ab-login-btn" id="staffCTA" type="submit">SIGN IN</button>
-    </form>
-
-    <div class="ab-reg" style="margin-top:18px"><a href="#" onclick="event.preventDefault();backToRoles()">Back to regular sign in</a></div>
-   </div>
+ <main class="lg-form">
+  <div class="lg-brand" style="margin:0"><svg class="cap" viewBox="0 0 830 669" role="img" aria-label="Lwazi Connect"><path fill="#cfe070" d="M236 300v250l180 100 180-100V300z"/><path fill="#b9d335" d="M414 20 20 205l397 185 394-185z"/><path fill="none" stroke="#000" stroke-width="10" d="m415 192 208 100v377"/><ellipse cx="415" cy="192" rx="21" ry="12"/></svg><span>Lwazi Connect</span></div>
+  <div>
+   <h1>Who is signing in?</h1>
+   <p class="soft">Choose one to go straight in. No password needed. This is a demo with a made-up school.</p>
+   <div class="who">
+    <button type="button" data-role="parent"><b>Parent</b><span>Marks, homework, fees and messages</span></button>
+    <button type="button" data-role="teacher"><b>Teacher</b><span>Registers, marks and homework</span></button>
+    <button type="button" data-role="principal"><b>Principal</b><span>The whole school on one page</span></button>
+    <button type="button" data-role="admin"><b>Office</b><span>Admissions, fees and store orders</span></button>
+    <button type="button" data-role="learner"><b>Learner</b><span>Timetable, homework and results</span></button>
    </div>
   </div>
-
-  <!-- RIGHT: image carousel background (kept), headline -->
-  <div class="ab-right">
-   <div class="ls-slides" id="lsSlides">
-    <div class="ls-slide ls-zoom-in active" style="background-image:url('images/principal.png')"></div>
-    <div class="ls-slide ls-zoom-out" style="background-image:url('images/classroom.png')"></div>
-    <div class="ls-slide ls-zoom-in" style="background-image:url('images/admin.png')"></div>
-   </div>
-   <div class="ls-scrim"></div>
-
-   <div class="ab-right-inner">
-    <div class="ab-headline">Start managing your<br>school in one place.</div>
-    <div class="ab-sub">Students, staff, fees, and communication — all in one connected platform built for African schools.</div>
-    <a href="#" class="ab-more" onclick="event.preventDefault();openSignup()">Register for an account.</a>
-   </div>
-
-   <div class="ls-bottombar">
-    <div class="ls-quote">
-     <i class="ti ti-quote"></i>
-     <div class="ls-quote-inner" id="lsQuoteInner">
-      <span id="lsQuoteText">“Education is the most powerful weapon which you can use to change the world.”</span>
-      <span class="ls-quote-author" id="lsQuoteAuthor">— Nelson Mandela</span>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-
- <!-- Draggable support chat balloon -->
- <div class="ls-chat" id="lsChat">
-  <button class="ls-chat-fab" id="lsChatFab" title="Chat with support (drag to move)"><i class="ti ti-message-circle-2"></i></button>
-  <div class="ls-chat-panel hidden" id="lsChatPanel">
-   <div class="ls-chat-head">
-    How can we help you?
-    <div class="ls-chat-sub">Chat with our support team</div>
-   </div>
-   <div class="ls-chat-body">
-    <div class="ls-chat-msg"><div class="ls-chat-av">S</div><div class="ls-chat-bubble">Hello! 👋 How can we assist you today?</div></div>
-    <div class="ls-chat-quick">
-     <button onclick="T('Support will help you log in shortly.','info')">I need help logging in</button>
-     <button onclick="T('Support: thanks, we\'ll respond soon.','info')">General enquiry</button>
-     <button onclick="T('Issue reported to support.','warning')">Report an issue</button>
-    </div>
-   </div>
-   <div class="ls-chat-input">
-    <input type="text" placeholder="Type your message...">
-    <button onclick="T('Message sent to support','success')"><i class="ti ti-send"></i></button>
-   </div>
-  </div>
- </div>
-
- <div class="ls-footer">
-  <div class="ls-footer-brand">Powered by <strong>Techmanic Software and Digital Solutions</strong></div>
-  <div class="ls-footer-contact">
-   <span>067 665 9966</span><span class="ls-pipe">|</span>
-   <span>lwaziconnect@techmanic.co.za</span><span class="ls-pipe">|</span>
-   <span>Emergency Line: 067 665 9966</span>
-  </div>
- </div>
+  <p class="lg-foot"><a href="../index.html">Back to the school website</a></p>
+ </main>
+ <div class="lg-photo" role="img" aria-label="Learners in a classroom"></div>
 </div>
 
-<div class="app hidden" id="appWrap">
-<div class="sidebar-overlay" id="sideOverlay" onclick="closeSidebar()"></div>
-<!-- SIDEBAR -->
-<div class="sidebar" id="sidebarEl">
-  <button class="sidebar-close" id="sideClose" onclick="closeSidebar()"><i class="ti ti-x"></i></button>
-  <div class="logo-area">
-    <div class="logo-wrap">
-      <div class="logo-icon"><img src="images/logo-icon.png" alt="LwaziConnect"></div>
-      <div><div class="logo-text">LwaziConnect</div><div class="logo-sub">School Management</div></div>
-    </div>
-    <div class="school-chip" onclick="V('superadmin')">
-      <div class="live-dot"></div>
-      <div><div class="s-name">Supa School</div><div class="s-plan">Professional · Active</div></div>
-      <i class="ti ti-chevron-down" style="font-size:10px;color:rgba(255,255,255,.28);margin-left:auto"></i>
-    </div>
-  </div>
-  <div class="nav-search">
-    <i class="ti ti-search"></i>
-    <input type="text" id="navSearchInput" placeholder="Search menu..." oninput="filterNav(this.value)">
-    <i class="ti ti-x nav-search-clear hidden" id="navSearchClear" onclick="clearNavSearch()"></i>
-  </div>
-  <div class="nav-wrap">
-  <button class="nav-arrow nav-arrow-up" onclick="scrollNav(-1)" title="Scroll up"><i class="ti ti-chevron-up"></i></button>
-  <nav class="nav" id="navEl">
-    <div class="nav-sec">Overview</div>
-    <div class="nav-item active" data-v="dashboard"><i class="ti ti-layout-dashboard"></i>Dashboard</div>
-    <div class="nav-sec">Students</div>
-    <div class="nav-item" data-v="students"><i class="ti ti-users"></i>Students</div>
-    <div class="nav-item" data-v="admissions"><i class="ti ti-user-plus"></i>Admissions<span class="nbadge">3</span></div>
-    <div class="nav-item" data-v="parents"><i class="ti ti-heart-handshake"></i>Parents</div>
-    <div class="nav-sec">Academic</div>
-    <div class="nav-item" data-v="classes"><i class="ti ti-school"></i>Classes</div>
-    <div class="nav-item" data-v="teachers"><i class="ti ti-user-check"></i>Teachers</div>
-    <div class="nav-item" data-v="subjects"><i class="ti ti-book"></i>Subjects & Marks</div>
-    <div class="nav-item" data-v="timetable"><i class="ti ti-calendar-time"></i>Timetable</div>
-    <div class="nav-item" data-v="attendance"><i class="ti ti-calendar-check"></i>Attendance</div>
-    <div class="nav-item" data-v="reportcards"><i class="ti ti-certificate"></i>Report Cards</div>
-    <div class="nav-sec">Finance</div>
-    <div class="nav-item" data-v="fees"><i class="ti ti-receipt-2"></i>Fees & Finance</div>
-    <div class="nav-item" data-v="orders"><i class="ti ti-shopping-bag"></i>Store Orders<span class="nbadge" style="display:none">0</span></div>
-    <div class="nav-sec">Communication</div>
-    <div class="nav-item" data-v="messages"><i class="ti ti-message-circle"></i>Messages<span class="nbadge red">4</span></div>
-    <div class="nav-item" data-v="announcements"><i class="ti ti-speakerphone"></i>Announcements</div>
-    <div class="nav-item" data-v="documents"><i class="ti ti-files"></i>Documents</div>
-    <div class="nav-sec">More</div>
-    <div class="nav-item" data-v="calendar"><i class="ti ti-calendar-event"></i>School Calendar</div>
-    <div class="nav-item" data-v="health"><i class="ti ti-first-aid-kit"></i>Health Records</div>
-    <div class="nav-item" data-v="discipline"><i class="ti ti-gavel"></i>Discipline Log</div>
-    <div class="nav-item" data-v="analytics"><i class="ti ti-chart-bar"></i>Analytics</div>
-    <div class="nav-sec">AI & Intelligence</div>
-    <div class="nav-item" data-v="aiassist"><i class="ti ti-sparkles"></i>School Assistant<span class="nbadge" style="background:#8B5CF6;color:#fff">NEW</span></div>
-    <div class="nav-item" data-v="idcards"><i class="ti ti-id"></i>Learner ID Cards</div>
-    <div class="nav-sec">Operations</div>
-    <div class="nav-item" data-v="homework"><i class="ti ti-notebook"></i>Homework</div>
-    <div class="nav-item" data-v="commscentre"><i class="ti ti-broadcast"></i>Communication Centre</div>
-    <div class="nav-item" data-v="hr"><i class="ti ti-id-badge-2"></i>HR & Staff</div>
-    <div class="nav-item" data-v="transport"><i class="ti ti-bus"></i>Transport</div>
-    <div class="nav-item" data-v="website"><i class="ti ti-world"></i>Website Builder</div>
-    <div class="nav-sec">Governance</div>
-    <div class="nav-item" data-v="sgb"><i class="ti ti-gavel"></i>SGB Governance</div>
-    <div class="nav-item" data-v="compliance"><i class="ti ti-shield-check"></i>Security & Compliance</div>
-    <div class="nav-sec">System</div>
-    <div class="nav-item" data-v="superadmin"><i class="ti ti-crown"></i>Super Admin</div>
-    <div class="nav-item" data-v="enterprise"><i class="ti ti-building-skyscraper"></i>Enterprise / Multi-Campus</div>
-    <div class="nav-item" data-v="licensing"><i class="ti ti-rosette"></i>Licensing</div>
-    <div class="nav-item" data-v="settings"><i class="ti ti-settings"></i>Settings</div>
-    <div class="nav-empty hidden" id="navEmptyMsg">No menu items match your search</div>
-  </nav>
-  <button class="nav-arrow nav-arrow-down" onclick="scrollNav(1)" title="Scroll down"><i class="ti ti-chevron-down"></i></button>
-  </div>
-  <div class="sidebar-foot">
-    <div class="user-row" onclick="doLogout()" style="cursor:pointer" title="Sign out">
-      <div class="u-av" id="sideAvatar">NK</div>
-      <div><div class="u-name" id="sideName">N. Khumalo</div><div class="u-role" id="sideRoleLabel">Administrator</div></div>
-      <i class="ti ti-logout" style="font-size:14px;color:rgba(255,255,255,.28);margin-left:auto"></i>
-    </div>
-  </div>
+<!-- Office, teacher, parent and learner -->
+<div id="lc" hidden>
+<a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Skip to the page</a>
+<header class="mob"><span class="lc-school"></span><button type="button" class="link" data-act="account" data-a="">My account</button></header>
+<div class="shell">
+ <aside class="rail">
+  <svg class="cap" viewBox="0 0 830 669" role="img" aria-label="Lwazi Connect"><path fill="#cfe070" d="M236 300v250l180 100 180-100V300z"/><path fill="#b9d335" d="M414 20 20 205l397 185 394-185z"/><path fill="none" stroke="#000" stroke-width="10" d="m415 192 208 100v377"/><ellipse cx="415" cy="192" rx="21" ry="12"/></svg>
+  <nav id="nav" aria-label="Main"></nav>
+  <span class="lc-school"></span>
+  <div class="me" id="me"></div>
+ </aside>
+ <main id="main" tabindex="-1"></main>
 </div>
-
-<!-- MAIN -->
-<div class="main">
-  <div class="topbar">
-    <button class="hamburger" id="hamBtn" onclick="openSidebar()"><i class="ti ti-menu-2"></i></button>
-    <div style="flex:1;min-width:0"><div class="page-title" id="ptitle">Dashboard</div></div>
-    <div id="roleBadge" style="background:var(--gp);color:var(--g);border-radius:7px;padding:4px 11px;font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px;flex-shrink:0"><i class="ti ti-shield-check" style="font-size:12px"></i><span id="roleBadgeTxt">Admin</span></div>
-    <div class="srch"><i class="ti ti-search" style="font-size:13px;color:var(--sx)"></i><input type="text" placeholder="Search..."></div>
-    <div class="ibt" id="themeToggle" onclick="toggleTheme()" title="Toggle dark mode"><i class="ti ti-moon" id="themeIcon" style="font-size:14px"></i></div>
-    <div class="ibt" onclick="T('3 new notifications','info')"><i class="ti ti-bell" style="font-size:14px"></i><div class="npip"></div></div>
-    <div class="ibt" onclick="openWA()" style="color:var(--wd)"><i class="ti ti-brand-whatsapp" style="font-size:14px"></i></div>
-    <button class="btn btn-g" id="topBtn" onclick="topAction()"><i class="ti ti-plus" id="topIco" style="font-size:12px"></i><span id="topLbl">Add Student</span></button>
-  </div>
-  <div class="content-wrap">
-   <button class="content-arrow content-arrow-up" onclick="scrollContent(-1)" title="Scroll up"><i class="ti ti-chevron-up"></i></button>
-   <div class="content" id="CA"></div>
-   <button class="content-arrow content-arrow-down" onclick="scrollContent(1)" title="Scroll down"><i class="ti ti-chevron-down"></i></button>
-  </div>
+<dialog id="dlg" aria-labelledby="dlgt"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
 </div>
-</div>
-
-<!-- MODAL -->
-<div class="modal-bg hidden" id="MB" onclick="if(event.target===this)CM()">
-  <div class="modal-box" id="MX" style="max-width:560px" onclick="event.stopPropagation()">
-    <div class="mh"><div class="mt" id="MT"></div><button class="mx" onclick="CM()"><i class="ti ti-x"></i></button></div>
-    <div class="mb-body" id="MB2"></div>
-    <div class="mf" id="MF"></div>
-  </div>
-</div>
-<div class="tc" id="TC"></div>
-
+<div id="print"></div>
 
 <script src="../data/school.js"></script>
 <script src="../js/shared.js"></script>
-<script src="js/core/data.js"></script>
-<script src="js/core/utils.js"></script>
-<script src="js/core/ui.js"></script>
-<script src="js/views/overview.js"></script>
-<script src="js/views/students.js"></script>
-<script src="js/views/admissions.js"></script>
-<script src="js/views/parents.js"></script>
-<script src="js/views/classes.js"></script>
-<script src="js/views/teachers.js"></script>
-<script src="js/views/subjects.js"></script>
-<script src="js/views/timetable.js"></script>
-<script src="js/views/attendance.js"></script>
-<script src="js/views/reportcards.js"></script>
-<script src="js/views/finance.js"></script>
-<script src="js/views/communication.js"></script>
-<script src="js/views/more.js"></script>
-<script src="js/views/system.js"></script>
-<script src="js/views/ai.js"></script>
-<script src="js/views/operations.js"></script>
-<script src="js/views/governance.js"></script>
-<script src="js/portals/parent-portal.js"></script>
-<script src="js/modals/enrollment.js"></script>
-<script src="js/modals/comms-academic.js"></script>
-<script src="js/modals/system.js"></script>
-<script src="js/modals/academic.js"></script>
-<script src="js/modals/operations.js"></script>
-<script src="js/modals/quick-add.js"></script>
-<script src="js/core/auth.js"></script>
-<script src="js/core/login-screen.js"></script>
-<script src="js/portals/student-portal.js"></script>
-<script src="js/core/sidebar.js"></script>
-<script src="js/core/supa.js"></script>
+<script src="demo/sample-school.js"></script>
+<script src="js/app/store.js"></script>
+<script src="js/app/screens.js"></script>
+<script src="js/app/actions.js"></script>
+<script src="demo/website.js"></script>
 </body>
 </html>

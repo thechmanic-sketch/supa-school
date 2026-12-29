@@ -1,0 +1,10 @@
+/* Only for the Supa School demo: the one-click sign-in, store orders and the School Assistant */
+.who{display:grid;margin-top:24px;border-top:1.5px solid var(--ink)}
+.who button{position:relative;display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:13px 8px 13px 38px;min-height:62px}
+.who button::before{content:"";position:absolute;left:8px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--lime);transition:transform .2s}
+.who button:hover{background:var(--wash)}.who button:hover::before{transform:scale(1.4)}
+.who b{display:block;font-size:18px;line-height:1.3;color:var(--forest)}.who span{color:var(--soft);font-size:15px}
+.lg-form{gap:24px}
+.ask{max-width:720px}.ask .msg{max-width:60ch}
+.ask .row.try{margin:18px 0}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
