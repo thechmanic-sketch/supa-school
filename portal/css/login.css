@@ -168,3 +168,14 @@
  .ls-footer{display:none}
  .ls-panels{min-height:100vh}
 }
+
+/* Demo login: one button per person */
+.role-intro{font-size:14px;line-height:1.55;color:#4b5563;margin:0 0 18px;}
+.role-list{display:grid;gap:10px;margin-bottom:22px;}
+.role-list button{display:block;width:100%;text-align:left;padding:13px 18px;border:1px solid #d5dbd7;border-radius:8px;background:#fff;color:#10241c;font-family:inherit;cursor:pointer;transition:background .18s,border-color .18s,color .18s;}
+.role-list b{display:block;font-size:16px;font-weight:700;}
+.role-list span{display:block;font-size:13px;color:#5b6660;margin-top:2px;}
+.role-list button:hover,.role-list button:focus-visible{background:#1B4332;border-color:#1B4332;color:#fff;}
+.role-list button:hover span,.role-list button:focus-visible span{color:#dcebe2;}
+.role-list button:focus-visible{outline:3px solid #b5d334;outline-offset:2px;}
+@media (max-width:768px){.role-intro{color:#e3ece7;}}

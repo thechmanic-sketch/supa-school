@@ -40,40 +40,17 @@
 
    <div class="ab-form-wrap" id="lsFormView">
     <div class="ab-headrow">
-     <h1 class="ab-title">Login.</h1>
+     <h1 class="ab-title">Log in.</h1>
      <div class="ab-reg">Don't have an account? <a href="#" onclick="event.preventDefault();openSignup()"><strong>Register.</strong></a></div>
     </div>
 
-    <div class="ab-social-row">
-     <button type="button" class="ab-social ab-fb" onclick="doLogin()"><i class="ti ti-brand-facebook"></i>Connect With Facebook</button>
-     <button type="button" class="ab-social ab-google" onclick="doLogin()"><i class="ti ti-brand-google"></i>Connect With Google</button>
-    </div>
-    <div class="ab-divider"></div>
-    <div class="ab-reg" style="margin-bottom:14px"><strong>Demo:</strong> choose a role and press Login. Any details work.</div>
-
-    <form id="loginForm" onsubmit="event.preventDefault();doLogin();">
-     <div class="ab-field">
-      <label for="loginEmail">Email Address</label>
-      <input id="loginEmail" type="email" placeholder="Valid email address" autocomplete="username" required>
-     </div>
-     <div class="ab-field">
-      <div class="ab-field-row"><label for="loginPassword">Password</label><a href="#" class="ab-forgot" onclick="event.preventDefault();T('Password reset link sent (demo)','info')">forgot password?</a></div>
-      <div class="ab-pw-wrap">
-       <input id="loginPassword" type="password" placeholder="Your password (min 8 chars)" autocomplete="current-password" required>
-       <span class="ab-show" onclick="togglePwVisibility()" id="pwToggleIcon">SHOW</span>
-      </div>
-     </div>
-     <div class="ab-field">
-      <label for="loginRole">Sign in as</label>
-      <select class="ab-select" id="loginRole">
-       <option value="admin" selected>Admin</option>
-       <option value="principal">Principal</option>
-       <option value="teacher">Teacher</option>
-       <option value="student">Student</option>
-       <option value="parent">Parent</option>
-      </select>
-     </div>
-     <button class="ab-login-btn" id="loginCTA" type="submit">LOGIN</button>
+    <p class="role-intro">Choose who you are to go straight in. No password needed. This is a demo with sample data.</p>
+    <form id="loginForm" class="role-list" onsubmit="event.preventDefault()">
+     <button type="button" data-role="parent" onclick="completeLogin('parent')"><b>Parent</b><span>Marks, attendance, fees and messages</span></button>
+     <button type="button" data-role="teacher" onclick="completeLogin('teacher')"><b>Teacher</b><span>Classes, registers, marks and homework</span></button>
+     <button type="button" data-role="principal" onclick="completeLogin('principal')"><b>Principal</b><span>The whole school at a glance</span></button>
+     <button type="button" data-role="admin" onclick="completeLogin('admin')"><b>Office admin</b><span>Admissions, fees and store orders</span></button>
+     <button type="button" data-role="student" onclick="completeLogin('student')"><b>Learner</b><span>Timetable, homework and results</span></button>
     </form>
 
     <div class="ab-terms"><a href="../index.html">Back to the school website</a></div>

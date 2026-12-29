@@ -21,12 +21,13 @@ function pullWebsite(){
 }
 addEventListener('storage',e=>{if(e.key&&e.key.startsWith('supa:')&&CU_ROLE)pullWebsite();}); // website open in another tab
 
-// ─── Demo login: any details, or none ───
-doLogin=function(){completeLogin(document.getElementById('loginRole').value);};
+// ─── Demo login: one click, no details ───
 doStaffLogin=function(){completeLogin('superadmin');};
 doSignup=function(){completeLogin(document.getElementById('suRole').value);};
 const _completeLogin=completeLogin;
-completeLogin=function(role){pullWebsite();aiHistory=[];_completeLogin(role);};
+completeLogin=function(role){pullWebsite();aiHistory=[];_completeLogin(role);history.replaceState(null,'','#'+role);};
+const _doLogout=doLogout;
+doLogout=function(){_doLogout();history.replaceState(null,'',location.pathname);};
 document.querySelectorAll('#loginScreen form').forEach(f=>f.noValidate=true);
 
 // ─── Views ───
@@ -141,3 +142,6 @@ aiSubmit=async function(){
  wait.text=live||aiAnswer(q);wait.draft=isDraft(q);aiBusy=false;
  if(chat===aiHistory)rAIChat(); // ignore the reply if someone else has logged in
 };
+
+// A link or refresh with a role in it (#parent, #teacher …) goes straight in
+if(document.querySelector(`#loginForm [data-role="${CSS.escape(location.hash.slice(1))}"]`))completeLogin(location.hash.slice(1));
