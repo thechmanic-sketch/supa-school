@@ -34,6 +34,7 @@
   function show(o) { panel.hidden = !o; opener.hidden = o; opener.setAttribute('aria-expanded', o); if (o) { if (!log.children.length) say('bot', 'Hello! What would you like to know about ' + S.name + '?'); input.focus(); } else opener.focus(); }
   opener.onclick = function () { show(true); };
   box.querySelector('.chat-x').onclick = function () { show(false); };
+  if (location.hash === '#ask') show(true); /* links such as page.html?p=apply#ask open the assistant */
   ['How do I apply for 2028?', 'When is Civvies Day?', 'What does the uniform cost?'].forEach(function (q) { var b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.onclick = function () { send(q); }; quick.appendChild(b); });
   async function send(q) {
     q = q.trim(); if (!q || busy) return;
